@@ -210,7 +210,7 @@ def make_mss_ip_exceptions(data, config):
     if not global_dict or not isinstance(global_dict, dict):
         return
     mss_ip_exceptions = config.get('mss.ip.exceptions')
-    if not mss_ip_exceptions or isinstance(mss_ip_exceptions, list):
+    if not mss_ip_exceptions or not isinstance(mss_ip_exceptions, list):
         return
     for entry in mss_ip_exceptions:
         ip = entry.get('ip')
@@ -259,7 +259,7 @@ def make_ttl_ip_exceptions(data, config):
     global_dict = data.get(TMdef.GLOBAL)
     if not global_dict or not isinstance(global_dict, dict):
         return
-    ttl_exceptions = config.get('win.ip.exceptions')
+    ttl_exceptions = config.get('ttl.ip.exceptions')
     if not ttl_exceptions or not isinstance(ttl_exceptions, list):
         return
     for entry in ttl_exceptions:

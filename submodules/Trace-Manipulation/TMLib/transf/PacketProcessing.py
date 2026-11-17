@@ -8,6 +8,7 @@ import scapy_extend.http as http
 
 import re
 import datetime
+import random
 
 from .. import Definitions as TMdef
 from ..utils.utils import find_or_make, to_hex
@@ -256,9 +257,10 @@ def ipv6_change_default(packet, data):
     :param packet: IP packet; expected scapy IP packet.
     :param data: Dictionary containing entry ip_address_map containing mapping of ip adresses
     """
+    ipv6_hlim_change(packet, data)
     ipv6_src_change(packet, data)
     ipv6_dst_change(packet, data)
-    ipv6_hlim_change(packet, data)
+    packet.setfieldval('plen', None)
 
 
 def ipv6_src_change(packet, data):
@@ -533,8 +535,8 @@ def tcp_seq(packet, data):
         packet.getfieldval("ack") == 0
     ):
         seq_dict = {
-            data[TMdef.PACKET]['ip_src_old'] : 0,
-            data[TMdef.PACKET]['ip_dst_old'] : 0
+            data[TMdef.PACKET]['ip_src_old'] : random.getrandbits(32),
+            data[TMdef.PACKET]['ip_dst_old'] : random.getrandbits(32)
         }
         c_dict["seq.new"] = seq_dict
 
