@@ -39,7 +39,7 @@ if [ ${FULLBUILD} = true -o ! -d .venv ]; then
     python3 -m venv .venv
     if [ $? != 0 ]; then
         echo "Error: Could not create the venv. Please make sure the 'venv' Python-module is installed."
-        exit
+        exit 1
     fi
 fi
 
@@ -67,7 +67,7 @@ if [ ${PWD##*/} = 'build' ]; then
     fi
 else
     echo "Error: The 'build' directory was not found."
-    exit
+    exit 1
 fi
 
 CMAKE_ARGS="-D CMAKE_BUILD_TYPE="${BUILD_TYPE}" -D LIBTINS_VERSION="${LIBTINS_VERSION}" -D LIBTINS_PATCH=1"
@@ -87,7 +87,7 @@ if [ $? != 0 ]; then
         make -j${NUMCORES}
     else
         echo "Error: 'cmake' did not finish successfully."
-        exit
+        exit 1
     fi
 else
     cmake ${CMAKE_ARGS} .. -G Ninja
@@ -96,7 +96,7 @@ else
         ninja
     else
         echo "Error: 'cmake' did not finish successfully."
-        exit
+        exit 1
     fi
 fi
 
@@ -105,7 +105,7 @@ if [ $? -eq 0 ]; then
     cp libbotnetcomm.so ../../../code/ID2TLib/Botnet
 else
     echo "Error: 'make' did not finish successfully."
-    exit
+    exit 1
 fi
 
 cd ../../../
